@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training Logger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Training Logger</h1>
+      <p class="subtitle">Track your sessions. See your progress.</p>
+    </header>
+
+    <main>
+      <!-- Log form -->
+      <section class="form-section">
+        <h2>Log a Session</h2>
+        <form id="logForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type" required>
+                <option value="">Select type</option>
+                <option value="BJJ">BJJ</option>
+                <option value="Gym">Gym</option>
+                <option value="Running">Running</option>
+                <option value="Hiking">Hiking</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="duration">Duration (min)</label>
+              <input type="number" id="duration" min="1" max="480" placeholder="60" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" rows="2" placeholder="What did you work on today?"></textarea>
+          </div>
+          <button type="submit" class="btn-add">Log Session</button>
+        </form>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <span class="stat-number" id="totalSessions">0</span>
+          <span class="stat-label">Total Sessions</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="totalHours">0</span>
+          <span class="stat-label">Total Hours</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="thisWeek">0</span>
+          <span class="stat-label">This Week</span>
+        </div>
+      </section>
+
+      <!-- Session list -->
+      <section class="list-section">
+        <div class="list-header">
+          <h2>Sessions</h2>
+          <select id="filterType">
+            <option value="all">All types</option>
+            <option value="BJJ">BJJ</option>
+            <option value="Gym">Gym</option>
+            <option value="Running">Running</option>
+            <option value="Hiking">Hiking</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <ul id="sessionList" class="session-list">
+          <li class="empty-state">No sessions logged yet. Start tracking!</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
